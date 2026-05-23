@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+    <title>Create Account</title>
+
+    <style>
+
+        body{
+            font-family:Arial;
+            background:#f4f4f4;
+            display:flex;
+            justify-content:center;
+            align-items:center;
+            height:100vh;
+        }
+
+        .box{
+            background:white;
+            padding:40px;
+            border-radius:10px;
+            width:350px;
+        }
+
+        input{
+            width:100%;
+            padding:12px;
+            margin-top:15px;
+        }
+
+        button{
+            width:100%;
+            padding:15px;
+            margin-top:20px;
+            background:black;
+            color:white;
+            border:none;
+            cursor:pointer;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<div class="box">
+
+    <h1>Create Account</h1>
+
+    <input type="text" id="name" placeholder="Your Name">
+
+    <input type="email" id="email" placeholder="Email">
+
+    <input type="password" id="password" placeholder="Password">
+
+    <button onclick="createAccount()">
+        Create Account
+    </button>
+
+</div>
+
+
+<script>
+
+function createAccount(){
+
+    let user = {
+
+        name:document.getElementById("name").value,
+
+        email:document.getElementById("email").value,
+
+        password:document.getElementById("password").value
+
+    };
+
+    localStorage.setItem("user", JSON.stringify(user));
+
+    alert("Account Created Successfully");
+
+}
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Admin Panel - LUMEZA PERFUME</title>
+
+    <style>
+
+        body{
+            font-family:Arial;
+            background:#f4f4f4;
+            padding:40px;
+        }
+
+        h1{
+            margin-bottom:30px;
+        }
+
+        .admin-box{
+            background:white;
+            padding:30px;
+            border-radius:10px;
+            width:400px;
+            box-shadow:0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        input{
+            width:100%;
+            padding:12px;
+            margin-top:15px;
+        }
+
+        button{
+            margin-top:20px;
+            width:100%;
+            padding:15px;
+            background:black;
+            color:white;
+            border:none;
+            cursor:pointer;
+        }
+
+        #orders{
+            margin-top:40px;
+        }
+
+        .order-box{
+            background:white;
+            padding:20px;
+            margin-top:20px;
+            border-radius:10px;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <h1>LUMEZA PERFUME ADMIN PANEL</h1>
+
+    <div class="admin-box">
+
+        <input type="text" id="productName" placeholder="Product Name">
+
+        <input type="text" id="productPrice" placeholder="Product Price">
+
+        <input type="text" id="productImage" placeholder="Image URL">
+
+        <button onclick="addProduct()">
+            Upload Product
+        </button>
+
+    </div>
+
+
+    <div id="orders">
+
+        <h2>Customer Orders</h2>
+
+    </div>
+
+
+<script>
+
+async function addProduct(){
+
+    let name = document.getElementById("productName").value;
+
+    let price = document.getElementById("productPrice").value;
+
+    let image = document.getElementById("productImage").value;
+
+
+    const response = await fetch("/add-product", {
+
+        method: "POST",
+
+        headers: {
+            "Content-Type": "application/json"
+        },
+
+        body: JSON.stringify({
+            name,
+            price,
+            image
+        })
+
+    });
+
+
+    const data = await response.json();
+
+    alert(data.message);
+
+}
+
+
+
+async function loadOrders(){
+
+    const response = await fetch("/orders");
+
+    const orders = await response.json();
+
+    let html = "<h2>Customer Orders</h2>";
+
+    orders.forEach((order, index) => {
+
+        html += `
+
+        <div class="order-box">
+
+            <h3>${order.product}</h3>
+
+            <p><b>Customer:</b> ${order.customer}</p>
+
+            <p><b>Amount:</b> $${order.amount}</p>
+
+            <p><b>Status:</b> ${order.status}</p>
+
+            <button onclick="updateStatus(${index}, 'Shipped')">
+                Mark Shipped
+            </button>
+
+            <button onclick="updateStatus(${index}, 'Delivered')">
+                Mark Delivered
+            </button>
+
+        </div>
+
+        `;
+
+    });
+
+    document.getElementById("orders").innerHTML = html;
+
+}
+
+
+
+async function updateStatus(index, status){
+
+    await fetch("/update-status", {
+
+        method: "POST",
+
+        headers: {
+            "Content-Type": "application/json"
+        },
+
+        body: JSON.stringify({
+            index,
+            status
+        })
+
+    });
+
+    loadOrders();
+
+}
+
+
+loadOrders();
+
+</script>
+
+</body>
+</html>

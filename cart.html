@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>Basket</title>
+
+    <style>
+
+        body{
+            font-family:Arial;
+            background:#f4f4f4;
+            padding:40px;
+        }
+
+        .item{
+            background:white;
+            padding:20px;
+            margin-bottom:20px;
+            border-radius:10px;
+        }
+
+        button{
+            padding:15px 30px;
+            background:black;
+            color:white;
+            border:none;
+            cursor:pointer;
+            border-radius:5px;
+            margin-top:20px;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<h1>Your Basket 🛒</h1>
+
+<div id="cartContainer"></div>
+
+<button onclick="checkout()">
+    Checkout
+</button>
+
+
+<script>
+
+let cartContainer = document.getElementById("cartContainer");
+
+let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+
+cart.forEach(product => {
+
+    cartContainer.innerHTML += `
+
+    <div class="item">
+
+        <h2>${product.name}</h2>
+
+        <p>AED ${product.price}</p>
+
+    </div>
+
+    `;
+
+});
+
+
+function checkout(){
+
+    alert("Proceeding To Payment");
+
+    window.location.href = "payment.html";
+
+}
+
+</script>
+
+</body>
+
+</html>

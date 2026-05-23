@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>LUMEZA PERFUME</title>
+
+    <link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+
+
+<!-- HEADER -->
+
+<header>
+
+    <div class="logo">
+        LUMEZA PERFUME
+    </div>
+
+    <nav>
+
+        <a href="#">Perfume</a>
+
+        <a href="#">Trending Perfume</a>
+
+        <a href="#">Hot Sell</a>
+
+        <a href="signup.html">Customer Account</a>
+
+        <a href="cart.html">
+            Basket 🛒 <span id="cartCount">0</span>
+        </a>
+
+        <a href="login.html">Login</a>
+
+    </nav>
+
+
+    <div class="search-box">
+
+        <input type="text" placeholder="Search perfume here...">
+
+        <button>Search</button>
+
+    </div>
+
+</header>
+
+
+
+<!-- HERO SECTION -->
+
+<section class="hero">
+
+    <div class="hero-text">
+
+        <h1>Luxury Fragrance Collection</h1>
+
+        <p>Premium perfumes for men and women.</p>
+
+    </div>
+
+</section>
+
+
+
+<!-- PRODUCTS -->
+
+<section class="products" id="productContainer">
+
+</section>
+
+
+
+<!-- FOOTER -->
+
+<footer>
+
+    <p>© 2026 LUMEZA PERFUME | All Rights Reserved</p>
+
+</footer>
+
+
+
+<script>
+
+
+async function loadProducts(){
+
+    const response = await fetch("/products");
+
+    const products = await response.json();
+
+    let html = "";
+
+
+    products.forEach(product => {
+
+        html += `
+
+        <div class="card">
+
+            <img src="${product.image}">
+
+            <h2>${product.name}</h2>
+
+            <p>$${product.price}</p>
+
+            <button onclick="buyNow('${product.name}', '${product.price}')">
+                Buy Now
+            </button>
+
+        </div>
+
+        `;
+
+    });
+
+
+    document.getElementById("productContainer").innerHTML = html;
+
+}
+
+
+
+function buyNow(name, price){
+
+    localStorage.setItem("productName", name);
+
+    localStorage.setItem("productPrice", price);
+
+    window.location.href = "payment.html";
+
+}
+
+
+
+loadProducts();
+
+</script>
+
+
+</body>
+
+</html>
